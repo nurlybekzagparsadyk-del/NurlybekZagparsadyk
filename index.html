@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎨 Cartoon Artifacts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="bg-deco" aria-hidden="true">
+    <span class="deco-star" style="top:8%;left:3%;font-size:32px;animation-delay:0s">★</span>
+    <span class="deco-star" style="top:22%;left:91%;font-size:24px;animation-delay:.5s">✦</span>
+    <span class="deco-star" style="top:55%;left:5%;font-size:20px;animation-delay:1s">★</span>
+    <span class="deco-star" style="top:78%;left:88%;font-size:28px;animation-delay:1.5s">✦</span>
+    <span class="deco-star" style="top:40%;left:96%;font-size:18px;animation-delay:.8s">★</span>
+    <span class="deco-star" style="top:90%;left:12%;font-size:22px;animation-delay:.3s">✦</span>
+  </div>
+
+  <header class="header">
+    <div class="header__logos">
+      <div class="logo-cn">CN</div>
+      <div class="logo-nick">NICK</div>
+    </div>
+
+    <div class="header__center">
+      <h1 class="site-title">
+        <span class="title-line1">CARTOON</span>
+        <span class="title-line2">ARTIFACTS</span>
+      </h1>
+      <div class="site-tagline">⚡ Реликвии из других измерений ⚡</div>
+    </div>
+
+    <button class="cart-btn" id="cartToggle" aria-label="Корзина">
+      <span class="cart-btn__icon">🛒</span>
+      <span class="cart-btn__text">Корзина</span>
+      <span class="cart-btn__count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <div class="ticker-wrap">
+    <div class="ticker-inner">
+      <span>⭐ ADVENTURE TIME</span> <span class="sep">◆</span>
+      <span>🦇 TEEN TITANS</span> <span class="sep">◆</span>
+      <span>🌀 AVATAR</span> <span class="sep">◆</span>
+      <span>🍕 TMNT</span> <span class="sep">◆</span>
+      <span>👻 DANNY PHANTOM</span> <span class="sep">◆</span>
+      <span>🎩 FAIRLY ODDPARENTS</span> <span class="sep">◆</span>
+      <span>🐱 TOM &amp; JERRY</span> <span class="sep">◆</span>
+      <span>👶 RUGRATS</span> <span class="sep">◆</span>
+      <span>⭐ ADVENTURE TIME</span> <span class="sep">◆</span>
+      <span>🦇 TEEN TITANS</span> <span class="sep">◆</span>
+      <span>🌀 AVATAR</span> <span class="sep">◆</span>
+      <span>🍕 TMNT</span> <span class="sep">◆</span>
+      <span>👻 DANNY PHANTOM</span> <span class="sep">◆</span>
+      <span>🎩 FAIRLY ODDPARENTS</span> <span class="sep">◆</span>
+      <span>🐱 TOM &amp; JERRY</span> <span class="sep">◆</span>
+      <span>👶 RUGRATS</span> <span class="sep">◆</span>
+    </div>
+  </div>
+
+  <div class="page-layout">
+    <aside class="sidebar">
+      <div class="side-panel">
+        <div class="side-panel__title">🔍 ПОИСК</div>
+        <input type="text" id="searchInput" class="search-input" placeholder="Найти артефакт…" autocomplete="off" />
+      </div>
+
+      <div class="side-panel">
+        <div class="side-panel__title">📺 КАНАЛ</div>
+        <div id="filterGroup" class="filter-list"></div>
+      </div>
+
+      <div class="side-panel">
+        <div class="side-panel__title">💰 ЦЕНА</div>
+        <div id="priceGroup" class="filter-list"></div>
+      </div>
+
+      <div class="side-panel side-panel--stat">
+        <div id="statCount" class="stat-row">📦 Показано: <b>0</b></div>
+        <div id="statCart" class="stat-row">🛒 В корзине: <b>0 ₸</b></div>
+      </div>
+    </aside>
+
+    <main class="catalog-wrap">
+      <div class="catalog-topbar">
+        <h2 class="catalog-heading" id="catalogHeading">Все артефакты</h2>
+        <span class="catalog-count-badge" id="catalogCountBadge"></span>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+
+      <div class="empty-box hidden" id="emptyState">
+        <div class="empty-bubble">
+          <div style="font-size:56px">🔮</div>
+          <div style="font-size:22px;font-family:'Bangers',cursive;letter-spacing:2px">Ничего не найдено!</div>
+          <div style="font-size:13px;opacity:.6;margin-top:4px">Попробуй другой запрос</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__head">
+      <span class="cart-drawer__title">🛒 МОЯ КОРЗИНА</span>
+      <button class="x-btn" id="cartClose">✕</button>
+    </div>
+    <div class="cart-drawer__body" id="cartBody"></div>
+    <div class="cart-drawer__foot">
+      <div class="total-row">
+        <span>ИТОГО:</span>
+        <span class="total-price" id="cartTotal">0 ₸</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" disabled>🎉 ОФОРМИТЬ!</button>
+    </div>
+  </aside>
+
+  <div class="overlay hidden" id="overlay"></div>
+  <div class="fly-dot" id="flyDot"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
